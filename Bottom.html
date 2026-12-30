@@ -1,0 +1,314 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOTTOM: Script Searcher — Android APK</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Chunky 90s / Distressed Display + Clean Mono/Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&family=Space+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Bungee', 'cursive'],
+                        marker: ['Permanent Marker', 'cursive'],
+                        mono: ['Space Mono', 'monospace'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        flat: {
+                            bg: '#1c1914',
+                            olive: '#3a3b2c',
+                            wallpaper: '#2b281f',
+                            rust: '#8f2d1e',
+                            hazard: '#f2c12e',
+                            paper: '#e8e0cc',
+                            tape: '#d6cca8',
+                        }
+                    },
+                    boxShadow: {
+                        'hard': '6px 6px 0px 0px rgba(0, 0, 0, 0.9)',
+                        'hard-sm': '4px 4px 0px 0px rgba(0, 0, 0, 0.9)',
+                        'hard-yellow': '6px 6px 0px 0px #f2c12e',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom 90s Hammersmith Flat Wallpaper & Bottom Motif Background */
+        body {
+            background-color: #1c1914;
+            color: #e8e0cc;
+            overflow-x: hidden;
+        }
+
+        /* Tiled Inline SVG Pattern featuring Frying Pan, Cricket Bat, Pint Glass, Gas Bill, and Sparks */
+        .bottom-bg-pattern {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-color: #211e16;
+            background-image:
+                /* Subtle vertical faded wallpaper stripes */
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(58, 59, 44, 0.22) 0px,
+                    rgba(58, 59, 44, 0.22) 28px,
+                    rgba(20, 17, 12, 0.28) 28px,
+                    rgba(20, 17, 12, 0.28) 56px
+                ),
+                /* Custom inline SVG motif tile */
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23d6cca8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' opacity='0.14'%3E%3C!-- Frying Pan --%3E%3Cg transform='translate(24,26) rotate(-25)'%3E%3Ccircle cx='22' cy='22' r='17' fill='%238f2d1e' fill-opacity='0.15'/%3E%3Ccircle cx='22' cy='22' r='13'/%3E%3Cpath d='M38 22 L66 22' stroke-width='5'/%3E%3Ccircle cx='63' cy='22' r='1.5' fill='%23d6cca8'/%3E%3C/g%3E%3C!-- Pint Glass --%3E%3Cg transform='translate(148,22) rotate(12)'%3E%3Cpath d='M8 8 L32 8 L28 46 L12 46 Z' fill='%23f2c12e' fill-opacity='0.15'/%3E%3Cpath d='M7 8 C7 2, 14 2, 16 5 C19 0, 26 0, 28 5 C31 3, 34 5, 33 8'/%3E%3Cpath d='M10 18 L30 18' stroke-dasharray='3,2'/%3E%3C/g%3E%3C!-- Cricket Bat --%3E%3Cg transform='translate(135,120) rotate(35)'%3E%3Crect x='14' y='28' width='16' height='48' rx='2' fill='%23d6cca8' fill-opacity='0.1'/%3E%3Cpath d='M22 28 L22 4' stroke-width='4'/%3E%3Cpath d='M22 28 L22 76' opacity='0.5'/%3E%3C/g%3E%3C!-- Gas Bill --%3E%3Cg transform='translate(28,132) rotate(-10)'%3E%3Crect x='0' y='0' width='42' height='52' fill='%23e8e0cc' fill-opacity='0.08'/%3E%3Cpath d='M7 10 L35 10 M7 19 L28 19 M7 28 L35 28 M7 37 L22 37'/%3E%3Ctext x='6' y='47' font-family='monospace' font-size='8' fill='%23f2c12e' stroke='none' font-weight='bold'%3EGAS%3C/text%3E%3C/g%3E%3C!-- Explosive Spark --%3E%3Cg transform='translate(98,92)' stroke='%23f2c12e' opacity='0.22'%3E%3Cpath d='M10 0 L12 8 L20 4 L14 11 L22 15 L13 15 L14 24 L9 16 L2 21 L6 13 L0 8 L8 9 Z'/%3E%3C/g%3E%3C!-- Torn Newspaper Corner --%3E%3Cpath d='M92 178 L118 170 L124 195 L98 202 L94 190 Z' stroke-dasharray='4,3' opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: auto, 220px 220px;
+        }
+
+        /* Dark Semi-Transparent Vignette Overlay for High Readability */
+        .vignette-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(
+                circle at center,
+                rgba(24, 20, 15, 0.58) 0%,
+                rgba(16, 13, 9, 0.88) 70%,
+                rgba(10, 8, 5, 0.96) 100%
+            );
+            pointer-events: none;
+        }
+
+        /* Hazard Stripes */
+        .hazard-stripe {
+            background: repeating-linear-gradient(
+                -45deg,
+                #f2c12e,
+                #f2c12e 14px,
+                #181510 14px,
+                #181510 28px
+            );
+        }
+
+        /* Duct Tape Strip Effect */
+        .duct-tape {
+            background: linear-gradient(135deg, rgba(168, 165, 152, 0.82) 0%, rgba(128, 125, 112, 0.78) 100%);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(1px);
+            border-left: 2px dashed rgba(255, 255, 255, 0.25);
+            border-right: 2px dashed rgba(255, 255, 255, 0.25);
+        }
+
+        /* Subtle distressed button press */
+        .btn-chunky {
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        .btn-chunky:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 0.95);
+        }
+        .btn-chunky:active {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 0.95);
+        }
+
+        /* Custom Accordion Smoothness */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] .chevron-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-flat-hazard selection:text-black">
+
+    <!-- Layered Backgrounds -->
+    <div class="bottom-bg-pattern" aria-hidden="true"></div>
+    <div class="vignette-overlay" aria-hidden="true"></div>
+
+    <!-- Top Hazard Banner -->
+    <div class="hazard-stripe h-3 w-full border-b-2 border-black" aria-hidden="true"></div>
+
+    <!-- Main Container -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- HERO SECTION -->
+        <header class="relative bg-[#26221b]/95 border-4 border-black rounded-2xl shadow-hard p-6 sm:p-10 mb-10 overflow-hidden">
+            <!-- Decorative Duct Tape Corners -->
+            <div class="duct-tape absolute -top-2 -left-8 w-28 h-6 -rotate-45 pointer-events-none" aria-hidden="true"></div>
+            <div class="duct-tape absolute -top-2 -right-8 w-28 h-6 rotate-45 pointer-events-none" aria-hidden="true"></div>
+
+            <!-- Small "Unofficial Fan App" Stamp -->
+            <div class="inline-flex items-center gap-2 bg-flat-rust text-flat-paper border-2 border-black px-3 py-1 rounded-md shadow-hard-sm -rotate-2 mb-5">
+                <svg class="w-4 h-4 text-flat-hazard" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                </svg>
+                <span class="font-mono text-xs font-bold uppercase tracking-wider">Hammersmith Flat Edition • Fan App</span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="font-display text-4xl sm:text-6xl text-flat-hazard tracking-tight leading-none drop-shadow-[4px_4px_0px_#000] mb-4">
+                BOTTOM<span class="block text-2xl sm:text-4xl text-flat-paper mt-1">The Script Searcher</span>
+            </h1>
+
+            <!-- Tagline -->
+            <p class="text-base sm:text-lg text-flat-paper/90 max-w-2xl leading-relaxed mb-7">
+                Find every frying-pan-swinging, gas-man-thumping, <span class="font-marker text-flat-hazard text-xl">utterly smashable</span> line from all 18 episodes in seconds.
+            </p>
+
+            <!-- CTA Buttons Row -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-8">
+                <!-- Primary Download Button -->
+                <a href="bottom-script-search.apk" download
+                   class="btn-chunky inline-flex items-center justify-center gap-3 bg-flat-hazard hover:bg-[#ffd247] text-black border-4 border-black rounded-xl px-7 py-4 shadow-hard font-display text-lg sm:text-xl tracking-wide text-center">
+                    <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+                    </svg>
+                    <span>Download APK</span>
+                </a>
+
+                <!-- Smooth Scroll to Sideload Guide -->
+                <a href="#sideload-guide"
+                   class="btn-chunky inline-flex items-center justify-center gap-2 bg-flat-olive hover:bg-[#494a38] text-flat-paper border-4 border-black rounded-xl px-5 py-4 shadow-hard font-mono font-bold text-sm uppercase tracking-wider text-center">
+                    <span>How to Install</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Metadata Badges -->
+            <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-mono">
+                <span class="bg-black/60 border-2 border-flat-tape/40 text-flat-hazard px-3 py-1.5 rounded-lg font-bold">v1.0.0</span>
+                <span class="bg-black/60 border-2 border-flat-tape/40 text-flat-paper px-3 py-1.5 rounded-lg">Android 8.0+</span>
+                <span class="bg-black/60 border-2 border-flat-tape/40 text-flat-paper px-3 py-1.5 rounded-lg">~12 MB</span>
+                <span class="bg-black/60 border-2 border-flat-tape/40 text-green-400 px-3 py-1.5 rounded-lg font-bold">100% Free &amp; Offline</span>
+            </div>
+        </header>
+
+        <!-- FEATURES SECTION (3-Column Grid) -->
+        <section class="mb-12" aria-label="App Features">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Feature 1 -->
+                <article class="bg-[#2b261e]/95 border-4 border-black rounded-xl shadow-hard p-5 flex flex-col gap-3">
+                    <div class="w-11 h-11 rounded-lg bg-flat-rust border-2 border-black flex items-center justify-center shadow-hard-sm">
+                        <svg class="w-6 h-6 text-flat-hazard" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                        </svg>
+                    </div>
+                    <h2 class="font-display text-lg text-flat-hazard">Full-Text Search</h2>
+                    <p class="text-sm text-flat-paper/85 leading-relaxed">
+                        Search instantly by quote, episode title, or character—Richie, Eddie, Dave Hedgehog, Spudgun, and more.
+                    </p>
+                </article>
+
+                <!-- Feature 2 -->
+                <article class="bg-[#2b261e]/95 border-4 border-black rounded-xl shadow-hard p-5 flex flex-col gap-3">
+                    <div class="w-11 h-11 rounded-lg bg-flat-olive border-2 border-black flex items-center justify-center shadow-hard-sm">
+                        <svg class="w-6 h-6 text-flat-hazard" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636a9 9 0 010 12.728M5.636 18.364a9 9 0 010-12.728M1 1l22 22"/>
+                        </svg>
+                    </div>
+                    <h2 class="font-display text-lg text-flat-hazard">Works Offline</h2>
+                    <p class="text-sm text-flat-paper/85 leading-relaxed">
+                        No Wi-Fi? No mobile data? No need to pay the phone bill. Every single script is bundled right inside the app.
+                    </p>
+                </article>
+
+                <!-- Feature 3 -->
+                <article class="bg-[#2b261e]/95 border-4 border-black rounded-xl shadow-hard p-5 flex flex-col gap-3">
+                    <div class="w-11 h-11 rounded-lg bg-flat-hazard border-2 border-black flex items-center justify-center shadow-hard-sm">
+                        <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h2 class="font-display text-lg text-flat-hazard">Jump to Scene</h2>
+                    <p class="text-sm text-flat-paper/85 leading-relaxed">
+                        Browse cleanly by Series 1, 2, or 3 and leap straight to the exact exchange you remember from the pub.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- SIDELOADING GUIDE SECTION -->
+        <section id="sideload-guide" class="bg-[#e8e0cc] text-[#1c1914] border-4 border-black rounded-2xl shadow-hard p-6 sm:p-8 mb-10 relative scroll-mt-6">
+            <!-- Duct tape accent -->
+            <div class="duct-tape absolute -top-3 left-1/2 -translate-x-1/2 w-36 h-7 rotate-1 pointer-events-none" aria-hidden="true"></div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-4 border-black pb-4 mb-6">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-flat-rust block mb-1">Android Installation Manual</span>
+                    <h2 class="font-display text-2xl sm:text-3xl leading-tight">How to Sideload the APK</h2>
+                </div>
+                <span class="inline-flex items-center gap-1.5 bg-black text-flat-hazard font-mono text-xs font-bold px-3 py-1.5 rounded-lg self-start sm:self-center">
+                    Takes ~30 seconds
+                </span>
+            </div>
+
+            <p class="text-sm sm:text-base text-[#2b261e] mb-6 leading-relaxed">
+                Because this is an unofficial fan-made app, it isn't listed on the Google Play Store. <strong>Sideloading</strong> simply means downloading the Android installer file (<code class="bg-black/10 px-1.5 py-0.5 rounded font-mono font-bold text-xs">.apk</code>) and installing it directly on your phone.
+            </p>
+
+            <!-- Numbered Steps -->
+            <ol class="space-y-4 mb-7">
+                <li class="flex gap-4 items-start bg-white/60 border-2 border-black rounded-xl p-4 shadow-hard-sm">
+                    <span class="shrink-0 w-9 h-9 rounded-lg bg-flat-hazard border-2 border-black font-display text-lg flex items-center justify-center">1</span>
+                    <div>
+                        <h3 class="font-bold text-base mb-0.5">Download the APK file</h3>
+                        <p class="text-sm text-[#3a342a]">Tap the big yellow <strong>Download APK</strong> button above. If your browser asks whether to keep the file anyway, tap <strong>Download anyway</strong>.</p>
+                    </div>
+                </li>
+
+                <li class="flex gap-4 items-start bg-white/60 border-2 border-black rounded-xl p-4 shadow-hard-sm">
+                    <span class="shrink-0 w-9 h-9 rounded-lg bg-flat-hazard border-2 border-black font-display text-lg flex items-center justify-center">2</span>
+                    <div>
+                        <h3 class="font-bold text-base mb-0.5">Open the downloaded file</h3>
+                        <p class="text-sm text-[#3a342a]">Swipe down your notification shade and tap <code class="bg-black/10 px-1 rounded font-mono text-xs font-bold">bottom-script-search.apk</code>, or find it inside your phone's <strong>Files / Downloads</strong> app.</p>
+                    </div>
+                </li>
+
+                <li class="flex gap-4 items-start bg-white/60 border-2 border-black rounded-xl p-4 shadow-hard-sm">
+                    <span class="shrink-0 w-9 h-9 rounded-lg bg-flat-hazard border-2 border-black font-display text-lg flex items-center justify-center">3</span>
+                    <div>
+                        <h3 class="font-bold text-base mb-0.5">Allow "Install from unknown sources"</h3>
+                        <p class="text-sm text-[#3a342a]">On Android 8+, your phone will prompt you to grant permission per app. Tap <strong>Settings</strong>, flip the toggle on for your browser (or file manager), then press <strong>Back</strong>.</p>
+                    </div>
+                </li>
+
+                <li class="flex gap-4 items-start bg-white/60 border-2 border-black rounded-xl p-4 shadow-hard-sm">
+                    <span class="shrink-0 w-9 h-9 rounded-lg bg-flat-hazard border-2 border-black font-display text-lg flex items-center justify-center">4</span>
+                    <div>
+                        <h3 class="font-bold text-base mb-0.5">Tap "Install" and open the app</h3>
+                        <p class="text-sm text-[#3a342a]">
+                            Hit <strong>Install</strong>. <em>Note:</em> Google Play Protect sometimes shows a standard "unrecognized app" prompt for indie APKs—if you trust this source, tap <strong>More details</strong> &rarr; <strong>Install anyway</strong>.
+                        </p>
+                    </div>
+                </li>
+            </ol>
+
+            <!-- SHA-256 Checksum Verification Bar -->
+            <div class="bg-[#1c1914] text-flat-paper border-2 border-black rounded-xl p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-flat-hazard font-bold block mb-1">Verify APK Integrity (SHA-256 Checksum)</span>
+                    <code id="checksum-text" class="font-mono text-xs text-flat-paper/90 break-all block">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code>
+                </div>
+                <button type="button" id="copy-checksum-btn"
+                        class="btn-chunky shrink-0 inline-flex items-center justify-center gap-2 bg-flat-olive hover:bg-[#494a38] text-flat-paper border-2 border-black rounded-lg px-4 py-2 font-mono text-xs font-bold uppercase cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                    </svg>
+                    <span>Copy Hash</span>
+                </button>
+            </div>
+
+            <!
