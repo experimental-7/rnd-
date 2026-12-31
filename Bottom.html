@@ -117,6 +117,19 @@
             box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 0.95);
         }
 
+        /* Screenshot Card Hover Lift */
+        .shot-card {
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .shot-card:hover {
+            transform: translate(-3px, -4px) rotate(-0.5deg);
+            box-shadow: 8px 8px 0px 0px #f2c12e;
+        }
+        .shot-card:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px #000000;
+        }
+
         /* Custom Accordion Smoothness */
         details > summary {
             list-style: none;
@@ -265,6 +278,131 @@
             </div>
         </section>
 
+        <!-- SCREENSHOTS / APP PREVIEW SECTION -->
+        <section id="screenshots" class="relative bg-[#26221b]/95 border-4 border-black rounded-2xl shadow-hard p-6 sm:p-8 mb-12 overflow-hidden" aria-label="App Screenshots">
+            <!-- Duct tape accent -->
+            <div class="duct-tape absolute -top-2 -left-8 w-28 h-6 -rotate-45 pointer-events-none" aria-hidden="true"></div>
+            <div class="duct-tape absolute -top-2 -right-8 w-28 h-6 rotate-45 pointer-events-none" aria-hidden="true"></div>
+
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b-4 border-black pb-4 mb-6">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-flat-hazard block mb-1">App Preview</span>
+                    <h2 class="font-display text-2xl sm:text-3xl text-flat-paper leading-tight drop-shadow-[3px_3px_0px_#000]">
+                        Peek Inside the Flat
+                    </h2>
+                </div>
+                <span class="inline-flex items-center gap-1.5 bg-flat-rust text-flat-paper border-2 border-black font-mono text-xs font-bold px-3 py-1.5 rounded-lg self-start sm:self-center shadow-hard-sm">
+                    <svg class="w-4 h-4 text-flat-hazard" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 8v6m-3-3h6m4 0a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    Tap any screen to enlarge
+                </span>
+            </div>
+
+            <!-- 2-to-4 Column Responsive Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <!-- Screenshot 1 -->
+                <button type="button"
+                        class="shot-card group text-left bg-[#181510] border-4 border-black rounded-xl shadow-hard-sm overflow-hidden flex flex-col focus:outline-none focus:ring-4 focus:ring-flat-hazard"
+                        data-lightbox-src="1000063584.png"
+                        data-lightbox-title="Complete Archive"
+                        data-lightbox-desc="Browse all 18 episodes, 96 scenes, 5,445 lines, and shuffle random quotes.">
+                    <div class="relative aspect-[9/19] w-full bg-black border-b-4 border-black overflow-hidden">
+                        <img src="1000063584.png"
+                             alt="Complete Archive screen showing all 18 Bottom episodes and random quote shuffle"
+                             class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                             onerror="this.src='https://placehold.co/360x760/1c1914/f2c12e?text=Complete+Archive'">
+                        <span class="absolute top-2 right-2 bg-black/80 text-flat-hazard border border-flat-hazard/60 rounded p-1 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4m8 0h4v4m0 8v4h-4M8 20H4v-4"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="p-3 bg-[#e8e0cc] text-[#1c1914] flex-1 flex flex-col justify-between">
+                        <h3 class="font-display text-sm leading-tight mb-1">Complete Archive</h3>
+                        <p class="text-[11px] sm:text-xs text-[#3a342a] leading-snug">
+                            Browse all 18 episodes, 96 scenes, 5,445 lines, and shuffle random quotes.
+                        </p>
+                    </div>
+                </button>
+
+                <!-- Screenshot 2 -->
+                <button type="button"
+                        class="shot-card group text-left bg-[#181510] border-4 border-black rounded-xl shadow-hard-sm overflow-hidden flex flex-col focus:outline-none focus:ring-4 focus:ring-flat-hazard"
+                        data-lightbox-src="1000063585.png"
+                        data-lightbox-title="61 Characters"
+                        data-lightbox-desc="Tap any character—from Richie & Eddie to Spudgun and the Gasman—to search their lines.">
+                    <div class="relative aspect-[9/19] w-full bg-black border-b-4 border-black overflow-hidden">
+                        <img src="1000063585.png"
+                             alt="61 Characters list including Richie, Eddie, Spudgun, Hedgehog, and Gasman"
+                             class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                             onerror="this.src='https://placehold.co/360x760/1c1914/f2c12e?text=61+Characters'">
+                        <span class="absolute top-2 right-2 bg-black/80 text-flat-hazard border border-flat-hazard/60 rounded p-1 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4m8 0h4v4m0 8v4h-4M8 20H4v-4"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="p-3 bg-[#e8e0cc] text-[#1c1914] flex-1 flex flex-col justify-between">
+                        <h3 class="font-display text-sm leading-tight mb-1">61 Characters</h3>
+                        <p class="text-[11px] sm:text-xs text-[#3a342a] leading-snug">
+                            Tap any character—from Richie &amp; Eddie to Spudgun and the Gasman—to search their lines.
+                        </p>
+                    </div>
+                </button>
+
+                <!-- Screenshot 3 -->
+                <button type="button"
+                        class="shot-card group text-left bg-[#181510] border-4 border-black rounded-xl shadow-hard-sm overflow-hidden flex flex-col focus:outline-none focus:ring-4 focus:ring-flat-hazard"
+                        data-lightbox-src="1000063586.png"
+                        data-lightbox-title="Reader Preferences"
+                        data-lightbox-desc="Dark, Sepia, or Light themes, Classic Screenplay layout, and stage direction toggles.">
+                    <div class="relative aspect-[9/19] w-full bg-black border-b-4 border-black overflow-hidden">
+                        <img src="1000063586.png"
+                             alt="Reader Preferences modal showing Dark, Sepia, and Light themes and script layout options"
+                             class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                             onerror="this.src='https://placehold.co/360x760/1c1914/f2c12e?text=Reader+Preferences'">
+                        <span class="absolute top-2 right-2 bg-black/80 text-flat-hazard border border-flat-hazard/60 rounded p-1 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4m8 0h4v4m0 8v4h-4M8 20H4v-4"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="p-3 bg-[#e8e0cc] text-[#1c1914] flex-1 flex flex-col justify-between">
+                        <h3 class="font-display text-sm leading-tight mb-1">Reader Preferences</h3>
+                        <p class="text-[11px] sm:text-xs text-[#3a342a] leading-snug">
+                            Dark, Sepia, or Light themes, Classic Screenplay layout, and stage direction toggles.
+                        </p>
+                    </div>
+                </button>
+
+                <!-- Screenshot 4 -->
+                <button type="button"
+                        class="shot-card group text-left bg-[#181510] border-4 border-black rounded-xl shadow-hard-sm overflow-hidden flex flex-col focus:outline-none focus:ring-4 focus:ring-flat-hazard"
+                        data-lightbox-src="1000063587.png"
+                        data-lightbox-title="Script Reader"
+                        data-lightbox-desc="Read episodes like S03E04 'Dough' with scene jumpers, bookmarks, and episode stills.">
+                    <div class="relative aspect-[9/19] w-full bg-black border-b-4 border-black overflow-hidden">
+                        <img src="1000063587.png"
+                             alt="Script Reader showing S03E04 Dough with scene jumpers and episode still"
+                             class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                             onerror="this.src='https://placehold.co/360x760/1c1914/f2c12e?text=Script+Reader'">
+                        <span class="absolute top-2 right-2 bg-black/80 text-flat-hazard border border-flat-hazard/60 rounded p-1 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4m8 0h4v4m0 8v4h-4M8 20H4v-4"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="p-3 bg-[#e8e0cc] text-[#1c1914] flex-1 flex flex-col justify-between">
+                        <h3 class="font-display text-sm leading-tight mb-1">Script Reader</h3>
+                        <p class="text-[11px] sm:text-xs text-[#3a342a] leading-snug">
+                            Read episodes like S03E04 &lsquo;Dough&rsquo; with scene jumpers, bookmarks, and episode stills.
+                        </p>
+                    </div>
+                </button>
+            </div>
+        </section>
+
         <!-- SIDELOADING GUIDE SECTION -->
         <section id="sideload-guide" class="bg-[#e8e0cc] text-[#1c1914] border-4 border-black rounded-2xl shadow-hard p-6 sm:p-8 mb-10 relative scroll-mt-6">
             <!-- Duct tape accent -->
@@ -388,6 +526,92 @@
 
     <!-- Bottom Hazard Banner -->
     <div class="hazard-stripe h-3 w-full border-t-2 border-black" aria-hidden="true"></div>
+
+    <!-- Interactive Lightbox Modal -->
+    <div id="lightbox-modal"
+         class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4 sm:p-6"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="lightbox-title">
+        <div class="relative max-w-md w-full bg-[#26221b] border-4 border-black rounded-2xl shadow-hard-yellow overflow-hidden flex flex-col max-h-[92vh]">
+            <!-- Close Button -->
+            <button id="lightbox-close"
+                    type="button"
+                    aria-label="Close screenshot preview"
+                    class="absolute top-3 right-3 z-10 w-10 h-10 rounded-lg bg-flat-hazard hover:bg-[#ffd247] text-black border-2 border-black shadow-hard-sm flex items-center justify-center font-bold transition-transform active:translate-y-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- Image Container -->
+            <div class="bg-black flex-1 overflow-auto flex items-center justify-center p-2 sm:p-3 border-b-4 border-black">
+                <img id="lightbox-img"
+                     src=""
+                     alt=""
+                     class="max-h-[70vh] w-auto rounded-lg object-contain">
+            </div>
+
+            <!-- Caption -->
+            <div class="p-4 bg-[#e8e0cc] text-[#1c1914]">
+                <h3 id="lightbox-title" class="font-display text-lg leading-tight mb-1"></h3>
+                <p id="lightbox-desc" class="text-xs sm:text-sm text-[#3a342a] leading-snug"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal Script -->
+    <script>
+        (function () {
+            const modal = document.getElementById('lightbox-modal');
+            const img = document.getElementById('lightbox-img');
+            const title = document.getElementById('lightbox-title');
+            const desc = document.getElementById('lightbox-desc');
+            const closeBtn = document.getElementById('lightbox-close');
+            const triggers = document.querySelectorAll('[data-lightbox-src]');
+
+            if (!modal || !img || !title || !desc || !closeBtn) return;
+
+            function openLightbox(src, heading, description) {
+                img.src = src;
+                img.alt = heading;
+                title.textContent = heading;
+                desc.textContent = description;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+                closeBtn.focus();
+            }
+
+            function closeLightbox() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            triggers.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    openLightbox(
+                        btn.dataset.lightboxSrc,
+                        btn.dataset.lightboxTitle,
+                        btn.dataset.lightboxDesc
+                    );
+                });
+            });
+
+            closeBtn.addEventListener('click', closeLightbox);
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeLightbox();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeLightbox();
+                }
+            });
+        })();
+    </script>
 
     <!-- Persistent Visitor Counter Logic -->
     <script type="module">
