@@ -1,31 +1,4 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BOTTOM: Script Searcher — Android APK</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Chunky 90s / Distressed Display + Clean Mono/Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&family=Space+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['Bungee', 'cursive'],
-                        marker: ['Permanent Marker', 'cursive'],
-                        mono: ['Space Mono', 'monospace'],
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        flat: {
-                            bg: '#1c1914',
-                            olive: '#3a3b2c',
-                            wallpaper:```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -154,6 +127,32 @@
         }
         details[open] .chevron-icon {
             transform: rotate(180deg);
+        }
+
+        /* Retro 90s Gas Meter / LED Odometer Styling */
+        .meter-casing {
+            background: linear-gradient(180deg, #2a2822 0%, #161511 100%);
+            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.08), 5px 5px 0px 0px rgba(0, 0, 0, 0.92);
+        }
+        .meter-screen {
+            background: linear-gradient(180deg, #090d08 0%, #11180f 100%);
+            box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.95);
+        }
+        .meter-digit {
+            background: linear-gradient(180deg, #1b2218 0%, #0d120b 48%, #070a06 52%, #141a12 100%);
+            text-shadow: 0 0 8px rgba(74, 222, 128, 0.75);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        .meter-digit-amber {
+            background: linear-gradient(180deg, #2a200e 0%, #161006 48%, #0d0903 52%, #1f1709 100%);
+            text-shadow: 0 0 8px rgba(242, 193, 46, 0.8);
+        }
+        .led-blink {
+            animation: ledPulse 1.8s infinite;
+        }
+        @keyframes ledPulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 8px #4ade80; }
+            50% { opacity: 0.35; box-shadow: 0 0 2px #4ade80; }
         }
     </style>
 </head>
@@ -323,128 +322,155 @@
                 </li>
             </ol>
 
-            <!-- SHA-256 Checksum Verification Bar -->
-            <div class="bg-[#1c1914] text-flat-paper border-2 border-black rounded-xl p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="min-w-0">
-                    <span class="font-mono text-[11px] uppercase tracking-wider text-flat-hazard font-bold block mb-1">Verify APK Integrity (SHA-256 Checksum)</span>
-                    <code id="checksum-text" class="font-mono text-xs text-flat-paper/90 break-all block">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code>
-                </div>
-                <button type="button" id="copy-checksum-btn"
-                        class="btn-chunky shrink-0 inline-flex items-center justify-center gap-2 bg-flat-olive hover:bg-[#494a38] text-flat-paper border-2 border-black rounded-lg px-4 py-2 font-mono text-xs font-bold uppercase cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                    </svg>
-                    <span>Copy Hash</span>
-                </button>
-            </div>
-
-            <!cle class="bg-[#2b261e]/95 border-4 border-black rounded-xl shadow-hard p-5 flex flex-col gap-3">
-                    <div class="w-11 h-11 rounded-lg bg-flat-rust border-2 border-black flex items-center justify-center shadow-hard-sm">
-                        <svg class="w-6 h-6 text-flat-hazard" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            <!-- Collapsible Troubleshooting / FAQ -->
+            <div class="space-y-3">
+                <details class="group bg-[#dbd1b8] border-2 border-black rounded-xl overflow-hidden">
+                    <summary class="flex items-center justify-between p-4 font-bold text-sm cursor-pointer select-none hover:bg-[#d2c7ab] transition-colors">
+                        <span>Troubleshooting: Download blocked by Chrome?</span>
+                        <svg class="chevron-icon w-5 h-5 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
+                    </summary>
+                    <div class="px-4 pb-4 text-sm text-[#3a342a] border-t-2 border-black/20 pt-3">
+                        Chrome displays a generic warning for <em>all</em> APK files ("File might be harmful"). That's normal for sideloaded apps. Simply tap <strong>Download anyway</strong> to finish saving the file.
                     </div>
-                    <h2 class="font-display text-lg text-flat-hazard">Full-Text Search</h2>
-                    <p class="text-sm text-flat-paper/85 leading-relaxed">
-                        Search instantly by quote, episode title, or character—Richie, Eddie, Dave Hedgehog, Spudgun, and more.
-                    </p>
-                </article>
+                </details>
 
-                <!-- Feature 2 -->
-                <article class="bg-[#2b261e]/95 border-4 border-black rounded-xl shadow-hard p-5 flex flex-col gap-3">
-                    <div class="w-11 h-11 rounded-lg bg-flat-olive border-2 border-black flex items-center justify-center shadow-hard-sm">
-                        <svg class="w-6 h-6 text-flat-hazard" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636a9 9 0 010 12.728M5.636 18.364a9 9 0 010-12.728M1 1l22 22"/>
+                <details class="group bg-[#dbd1b8] border-2 border-black rounded-xl overflow-hidden">
+                    <summary class="flex items-center justify-between p-4 font-bold text-sm cursor-pointer select-none hover:bg-[#d2c7ab] transition-colors">
+                        <span>Troubleshooting: "App not installed" error?</span>
+                        <svg class="chevron-icon w-5 h-5 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
+                    </summary>
+                    <div class="px-4 pb-4 text-sm text-[#3a342a] border-t-2 border-black/20 pt-3">
+                        Make sure you have at least 50 MB of free storage space, and check that you aren't running an older version of Android (Android 8.0 or newer is required). If you had an earlier test build installed, uninstall it first.
                     </div>
-                    <h2 class="font-display text-lg text-flat-hazard">Works Offline</h2>
-                    <p class="text-sm text-flat-paper/85 leading-relaxed">
-                        No Wi-Fi? No mobile data? No need to pay the phone bill. Every single script is bundled right inside the app.
-                    </p>
-                </article>
-
-                <!-- Feature 3 -->
-                <article class="bg-[#2b261e]/95 border-4 border-black rounded-xl shadow-hard p-5 flex flex-col gap-3">
-                    <div class="w-11 h-11 rounded-lg bg-flat-hazard border-2 border-black flex items-center justify-center shadow-hard-sm">
-                        <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                        </svg>
-                    </div>
-                    <h2 class="font-display text-lg text-flat-hazard">Jump to Scene</h2>
-                    <p class="text-sm text-flat-paper/85 leading-relaxed">
-                        Browse cleanly by Series 1, 2, or 3 and leap straight to the exact exchange you remember from the pub.
-                    </p>
-                </article>
+                </details>
             </div>
         </section>
 
-        <!-- SIDELOADING GUIDE SECTION -->
-        <section id="sideload-guide" class="bg-[#e8e0cc] text-[#1c1914] border-4 border-black rounded-2xl shadow-hard p-6 sm:p-8 mb-10 relative scroll-mt-6">
-            <!-- Duct tape accent -->
-            <div class="duct-tape absolute -top-3 left-1/2 -translate-x-1/2 w-36 h-7 rotate-1 pointer-events-none" aria-hidden="true"></div>
+        <!-- FOOTER -->
+        <footer class="text-center text-xs sm:text-sm text-flat-paper/75 space-y-6 pb-6">
+            <!-- Retro 90s Gas Meter / Visitor Counter -->
+            <div class="flex justify-center">
+                <div class="meter-casing inline-flex flex-col items-center gap-2 border-4 border-black rounded-xl px-5 py-4 max-w-full">
+                    <div class="flex items-center gap-2 w-full justify-between">
+                        <span class="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest text-flat-hazard">
+                            Gas Meter / Total Sad Bastards Visited
+                        </span>
+                        <span id="counter-status-led" class="w-2.5 h-2.5 rounded-full bg-green-400 border border-black led-blink shrink-0" title="Live meter"></span>
+                    </div>
 
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-4 border-black pb-4 mb-6">
-                <div>
-                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-flat-rust block mb-1">Android Installation Manual</span>
-                    <h2 class="font-display text-2xl sm:text-3xl leading-tight">How to Sideload the APK</h2>
+                    <div id="visitor-odometer" class="meter-screen border-2 border-black rounded-lg px-2.5 py-2 flex items-center gap-1 font-mono text-2xl sm:text-3xl font-bold tracking-wider select-none" aria-live="polite" aria-label="Visitor count">
+                        <span class="meter-digit text-green-400 border border-black/80 rounded px-2 py-0.5 leading-none">0</span>
+                        <span class="meter-digit text-green-400 border border-black/80 rounded px-2 py-0.5 leading-none">0</span>
+                        <span class="meter-digit text-green-400 border border-black/80 rounded px-2 py-0.5 leading-none">0</span>
+                        <span class="meter-digit text-green-400 border border-black/80 rounded px-2 py-0.5 leading-none">0</span>
+                        <span class="meter-digit text-green-400 border border-black/80 rounded px-2 py-0.5 leading-none">0</span>
+                        <span class="meter-digit-amber text-flat-hazard border border-black/80 rounded px-2 py-0.5 leading-none">-</span>
+                    </div>
+
+                    <div class="w-full flex items-center justify-between text-[10px] font-mono text-flat-paper/50 uppercase tracking-wider">
+                        <span>Property of SE Gas Board</span>
+                        <span id="counter-status-text">Reading...</span>
+                    </div>
                 </div>
-                <span class="inline-flex items-center gap-1.5 bg-black text-flat-hazard font-mono text-xs font-bold px-3 py-1.5 rounded-lg self-start sm:self-center">
-                    Takes ~30 seconds
-                </span>
             </div>
 
-            <p class="text-sm sm:text-base text-[#2b261e] mb-6 leading-relaxed">
-                Because this is an unofficial fan-made app, it isn't listed on the Google Play Store. <strong>Sideloading</strong> simply means downloading the Android installer file (<code class="bg-black/10 px-1.5 py-0.5 rounded font-mono font-bold text-xs">.apk</code>) and installing it directly on your phone.
+            <p class="font-mono">
+                <strong>Unofficial Fan Project:</strong> Not affiliated with or endorsed by the BBC. All script credits belong to the legendary Rik Mayall &amp; Adrian Edmondson.
             </p>
+            <p class="text-xs text-flat-paper/50">
+                &copy; 2026 Bottom Script Searcher • Built in a damp Hammersmith flat (allegedly).
+            </p>
+        </footer>
+    </div>
 
-            <!-- Numbered Steps -->
-            <ol class="space-y-4 mb-7">
-                <li class="flex gap-4 items-start bg-white/60 border-2 border-black rounded-xl p-4 shadow-hard-sm">
-                    <span class="shrink-0 w-9 h-9 rounded-lg bg-flat-hazard border-2 border-black font-display text-lg flex items-center justify-center">1</span>
-                    <div>
-                        <h3 class="font-bold text-base mb-0.5">Download the APK file</h3>
-                        <p class="text-sm text-[#3a342a]">Tap the big yellow <strong>Download APK</strong> button above. If your browser asks whether to keep the file anyway, tap <strong>Download anyway</strong>.</p>
-                    </div>
-                </li>
+    <!-- Bottom Hazard Banner -->
+    <div class="hazard-stripe h-3 w-full border-t-2 border-black" aria-hidden="true"></div>
 
-                <li class="flex gap-4 items-start bg-white/60 border-2 border-black rounded-xl p-4 shadow-hard-sm">
-                    <span class="shrink-0 w-9 h-9 rounded-lg bg-flat-hazard border-2 border-black font-display text-lg flex items-center justify-center">2</span>
-                    <div>
-                        <h3 class="font-bold text-base mb-0.5">Open the downloaded file</h3>
-                        <p class="text-sm text-[#3a342a]">Swipe down your notification shade and tap <code class="bg-black/10 px-1 rounded font-mono text-xs font-bold">bottom-script-search.apk</code>, or find it inside your phone's <strong>Files / Downloads</strong> app.</p>
-                    </div>
-                </li>
+    <!-- Persistent Visitor Counter Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-                <li class="flex gap-4 items-start bg-white/60 border-2 border-black rounded-xl p-4 shadow-hard-sm">
-                    <span class="shrink-0 w-9 h-9 rounded-lg bg-flat-hazard border-2 border-black font-display text-lg flex items-center justify-center">3</span>
-                    <div>
-                        <h3 class="font-bold text-base mb-0.5">Allow "Install from unknown sources"</h3>
-                        <p class="text-sm text-[#3a342a]">On Android 8+, your phone will prompt you to grant permission per app. Tap <strong>Settings</strong>, flip the toggle on for your browser (or file manager), then press <strong>Back</strong>.</p>
-                    </div>
-                </li>
+        const odometerEl = document.getElementById('visitor-odometer');
+        const statusTextEl = document.getElementById('counter-status-text');
+        const statusLedEl = document.getElementById('counter-status-led');
 
-                <li class="flex gap-4 items-start bg-white/60 border-2 border-black rounded-xl p-4 shadow-hard-sm">
-                    <span class="shrink-0 w-9 h-9 rounded-lg bg-flat-hazard border-2 border-black font-display text-lg flex items-center justify-center">4</span>
-                    <div>
-                        <h3 class="font-bold text-base mb-0.5">Tap "Install" and open the app</h3>
-                        <p class="text-sm text-[#3a342a]">
-                            Hit <strong>Install</strong>. <em>Note:</em> Google Play Protect sometimes shows a standard "unrecognized app" prompt for indie APKs—if you trust this source, tap <strong>More details</strong> &rarr; <strong>Install anyway</strong>.
-                        </p>
-                    </div>
-                </li>
-            </ol>
+        function renderOdometer(count) {
+            if (!odometerEl) return;
+            const padded = String(Math.max(0, Number(count) || 0)).padStart(6, '0').slice(-6);
+            const digits = padded.split('');
+            odometerEl.innerHTML = digits.map((digit, index) => {
+                const isLast = index === digits.length - 1;
+                const cls = isLast
+                    ? 'meter-digit-amber text-flat-hazard'
+                    : 'meter-digit text-green-400';
+                return `<span class="${cls} border border-black/80 rounded px-2 py-0.5 leading-none">${digit}</span>`;
+            }).join('');
+        }
 
-            <!-- SHA-256 Checksum Verification Bar -->
-            <div class="bg-[#1c1914] text-flat-paper border-2 border-black rounded-xl p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="min-w-0">
-                    <span class="font-mono text-[11px] uppercase tracking-wider text-flat-hazard font-bold block mb-1">Verify APK Integrity (SHA-256 Checksum)</span>
-                    <code id="checksum-text" class="font-mono text-xs text-flat-paper/90 break-all block">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code>
-                </div>
-                <button type="button" id="copy-checksum-btn"
-                        class="btn-chunky shrink-0 inline-flex items-center justify-center gap-2 bg-flat-olive hover:bg-[#494a38] text-flat-paper border-2 border-black rounded-lg px-4 py-2 font-mono text-xs font-bold uppercase cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                    </svg>
-                    <span>Copy Hash</span>
-                </button>
-            </div>
+        async function initVisitorCounter() {
+            const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+            if (typeof __firebase_config === 'undefined') {
+                if (statusTextEl) statusTextEl.textContent = 'Offline Meter';
+                if (statusLedEl) statusLedEl.className = 'w-2.5 h-2.5 rounded-full bg-flat-hazard border border-black shrink-0';
+                renderOdometer(1);
+                return;
+            }
+
+            try {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                const db = getFirestore(app);
+
+                // Authenticate first before any database operations
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                const user = auth.currentUser;
+                if (!user) return;
+
+                // Public counter document
+                const counterRef = doc(db, 'artifacts', appId, 'public', 'data', 'stats', 'visitors');
+
+                // Listen for real-time updates
+                onSnapshot(
+                    counterRef,
+                    (snap) => {
+                        if (snap.exists()) {
+                            const data = snap.data();
+                            renderOdometer(data.count || 0);
+                            if (statusTextEl) statusTextEl.textContent = 'Live';
+                        } else {
+                            renderOdometer(1);
+                        }
+                    },
+                    (err) => {
+                        console.error('Counter snapshot error:', err);
+                        if (statusTextEl) statusTextEl.textContent = 'Meter Jammed';
+                        if (statusLedEl) statusLedEl.className = 'w-2.5 h-2.5 rounded-full bg-flat-rust border border-black shrink-0';
+                    }
+                );
+
+                // Increment global visitor count on load
+                await setDoc(counterRef, { count: increment(1) }, { merge: true });
+            } catch (err) {
+                console.error('Failed to initialize visitor counter:', err);
+                if (statusTextEl) statusTextEl.textContent = 'Meter Error';
+                if (statusLedEl) statusLedEl.className = 'w-2.5 h-2.5 rounded-full bg-flat-rust border border-black shrink-0';
+            }
+        }
+
+        initVisitorCounter();
+    </script>
+</body>
+</html>
