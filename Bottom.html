@@ -614,86 +614,44 @@
     </script>
 
     <!-- Persistent Visitor Counter Logic -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+   <script>
+  (async function updateGasMeter() {
+    // Update this selector if your odometer digit elements use a different class/ID
+    const digitContainer = document.querySelector('#visitor-counter, .odometer, .meter-digits');
+    const apiUrl = 'https://api.counterapi.dev/v1/bottom-script-search-app/visits/up';
 
-        const odometerEl = document.getElementById('visitor-odometer');
-        const statusTextEl = document.getElementById('counter-status-text');
-        const statusLedEl = document.getElementById('counter-status-led');
+    function renderDigits(num) {
+      const padded = String(num).padStart(6, '0');
+      if (!digitContainer) return;
 
-        function renderOdometer(count) {
-            if (!odometerEl) return;
-            const padded = String(Math.max(0, Number(count) || 0)).padStart(6, '0').slice(-6);
-            const digits = padded.split('');
-            odometerEl.innerHTML = digits.map((digit, index) => {
-                const isLast = index === digits.length - 1;
-                const cls = isLast
-                    ? 'meter-digit-amber text-flat-hazard'
-                    : 'meter-digit text-green-400';
-                return `<span class="${cls} border border-black/80 rounded px-2 py-0.5 leading-none">${digit}</span>`;
-            }).join('');
-        }
+      // If you have individual <span> digit boxes, populate them; otherwise set textContent
+      const boxes = digitContainer.querySelectorAll('.digit, span');
+      if (boxes.length >= 6) {
+        padded.split('').forEach((char, i) => {
+          if (boxes[i]) boxes[i].textContent = char;
+        });
+      } else {
+        digitContainer.textContent = padded;
+      }
+    }
 
-        async function initVisitorCounter() {
-            const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-
-            if (typeof __firebase_config === 'undefined') {
-                if (statusTextEl) statusTextEl.textContent = 'Offline Meter';
-                if (statusLedEl) statusLedEl.className = 'w-2.5 h-2.5 rounded-full bg-flat-hazard border border-black shrink-0';
-                renderOdometer(1);
-                return;
-            }
-
-            try {
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                const auth = getAuth(app);
-                const db = getFirestore(app);
-
-                // Authenticate first before any database operations
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                const user = auth.currentUser;
-                if (!user) return;
-
-                // Public counter document
-                const counterRef = doc(db, 'artifacts', appId, 'public', 'data', 'stats', 'visitors');
-
-                // Listen for real-time updates
-                onSnapshot(
-                    counterRef,
-                    (snap) => {
-                        if (snap.exists()) {
-                            const data = snap.data();
-                            renderOdometer(data.count || 0);
-                            if (statusTextEl) statusTextEl.textContent = 'Live';
-                        } else {
-                            renderOdometer(1);
-                        }
-                    },
-                    (err) => {
-                        console.error('Counter snapshot error:', err);
-                        if (statusTextEl) statusTextEl.textContent = 'Meter Jammed';
-                        if (statusLedEl) statusLedEl.className = 'w-2.5 h-2.5 rounded-full bg-flat-rust border border-black shrink-0';
-                    }
-                );
-
-                // Increment global visitor count on load
-                await setDoc(counterRef, { count: increment(1) }, { merge: true });
-            } catch (err) {
-                console.error('Failed to initialize visitor counter:', err);
-                if (statusTextEl) statusTextEl.textContent = 'Meter Error';
-                if (statusLedEl) statusLedEl.className = 'w-2.5 h-2.5 rounded-full bg-flat-rust border border-black shrink-0';
-            }
-        }
-
-        initVisitorCounter();
-    </script>
+    try {
+      const res = await fetch(apiUrl, { cache: 'no-store' });
+      if (!res.ok) throw new Error('API response not ok');
+      const data = await res.json();
+      if (typeof data.count === 'number') {
+        renderDigits(data.count);
+        localStorage.setItem('bottom_visits_fallback', data.count);
+        return;
+      }
+      throw new Error('Invalid payload');
+    } catch (err) {
+      // Fallback for ad-blockers or offline local testing
+      const saved = parseInt(localStorage.getItem('bottom_visits_fallback') || '0', 10) + 1;
+      localStorage.setItem('bottom_visits_fallback', saved);
+      renderDigits(saved);
+    }
+  })();
+</script>
 </body>
 </html>
