@@ -1,657 +1,624 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BOTTOM: Script Searcher — Android APK</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Chunky 90s / Distressed Display + Clean Mono/Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&family=Space+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bottom Script Search — Android APK</title>
+  <style>
+    :root {
+      --bg-dark: #141210;
+      --bg-card: #1e1b18;
+      --bg-card-alt: #25211d;
+      --amber: #f5a623;
+      --amber-bright: #ffc107;
+      --rust: #c0392b;
+      --grime: #3a342e;
+      --text-main: #f1ece4;
+      --text-muted: #b0a699;
+      --led-green: #39ff14;
+      --led-bg: #0a0f0a;
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['Bungee', 'cursive'],
-                        marker: ['Permanent Marker', 'cursive'],
-                        mono: ['Space Mono', 'monospace'],
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        flat: {
-                            bg: '#1c1914',
-                            olive: '#3a3b2c',
-                            wallpaper: '#2b281f',
-                            rust: '#8f2d1e',
-                            hazard: '#f2c12e',
-                            paper: '#e8e0cc',
-                            tape: '#d6cca8',
-                        }
-                    },
-                    boxShadow: {
-                        'hard': '6px 6px 0px 0px rgba(0, 0, 0, 0.9)',
-                        'hard-sm': '4px 4px 0px 0px rgba(0, 0, 0, 0.9)',
-                        'hard-yellow': '6px 6px 0px 0px #f2c12e',
-                    }
-                }
-            }
-        }
-    </script>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <style>
-        /* Custom 90s Hammersmith Flat Wallpaper & Bottom Motif Background */
-        body {
-            background-color: #1c1914;
-            color: #e8e0cc;
-            overflow-x: hidden;
-        }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      /* Subtle tiled 90s flat SVG wallpaper (frying pan, pint glass, cricket bat, gas bill) */
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(245, 166, 35, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(192, 57, 43, 0.07) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' fill='none' stroke='%23ffffff' stroke-opacity='0.045' stroke-width='2'%3E%3Cg transform='translate(20,25) rotate(-18)'%3E%3Ccircle cx='22' cy='22' r='16'/%3E%3Cline x1='35' y1='31' x2='60' y2='45' stroke-width='4' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(140,30) rotate(12)'%3E%3Cpolygon points='10,8 34,8 30,48 14,48'/%3E%3Cline x1='12' y1='18' x2='32' y2='18'/%3E%3C/g%3E%3Cg transform='translate(30,135) rotate(28)'%3E%3Crect x='14' y='8' width='12' height='46' rx='3'/%3E%3Cline x1='20' y1='0' x2='20' y2='8' stroke-width='4'/%3E%3C/g%3E%3Cg transform='translate(135,130) rotate(-10)'%3E%3Crect x='4' y='4' width='40' height='50' rx='2'/%3E%3Cline x1='10' y1='16' x2='38' y2='16'/%3E%3Cline x1='10' y1='25' x2='38' y2='25'/%3E%3Cline x1='10' y1='34' x2='28' y2='34'/%3E%3Ctext x='9' y='47' font-size='8' font-family='monospace' fill='%23c0392b' fill-opacity='0.14' stroke='none'%3EGAS%3C/text%3E%3C/g%3E%3C/svg%3E");
+    }
 
-        /* Tiled Inline SVG Pattern featuring Frying Pan, Cricket Bat, Pint Glass, Gas Bill, and Sparks */
-        .bottom-bg-pattern {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            background-color: #211e16;
-            background-image:
-                /* Subtle vertical faded wallpaper stripes */
-                repeating-linear-gradient(
-                    90deg,
-                    rgba(58, 59, 44, 0.22) 0px,
-                    rgba(58, 59, 44, 0.22) 28px,
-                    rgba(20, 17, 12, 0.28) 28px,
-                    rgba(20, 17, 12, 0.28) 56px
-                ),
-                /* Custom inline SVG motif tile */
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23d6cca8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' opacity='0.14'%3E%3C!-- Frying Pan --%3E%3Cg transform='translate(24,26) rotate(-25)'%3E%3Ccircle cx='22' cy='22' r='17' fill='%238f2d1e' fill-opacity='0.15'/%3E%3Ccircle cx='22' cy='22' r='13'/%3E%3Cpath d='M38 22 L66 22' stroke-width='5'/%3E%3Ccircle cx='63' cy='22' r='1.5' fill='%23d6cca8'/%3E%3C/g%3E%3C!-- Pint Glass --%3E%3Cg transform='translate(148,22) rotate(12)'%3E%3Cpath d='M8 8 L32 8 L28 46 L12 46 Z' fill='%23f2c12e' fill-opacity='0.15'/%3E%3Cpath d='M7 8 C7 2, 14 2, 16 5 C19 0, 26 0, 28 5 C31 3, 34 5, 33 8'/%3E%3Cpath d='M10 18 L30 18' stroke-dasharray='3,2'/%3E%3C/g%3E%3C!-- Cricket Bat --%3E%3Cg transform='translate(135,120) rotate(35)'%3E%3Crect x='14' y='28' width='16' height='48' rx='2' fill='%23d6cca8' fill-opacity='0.1'/%3E%3Cpath d='M22 28 L22 4' stroke-width='4'/%3E%3Cpath d='M22 28 L22 76' opacity='0.5'/%3E%3C/g%3E%3C!-- Gas Bill --%3E%3Cg transform='translate(28,132) rotate(-10)'%3E%3Crect x='0' y='0' width='42' height='52' fill='%23e8e0cc' fill-opacity='0.08'/%3E%3Cpath d='M7 10 L35 10 M7 19 L28 19 M7 28 L35 28 M7 37 L22 37'/%3E%3Ctext x='6' y='47' font-family='monospace' font-size='8' fill='%23f2c12e' stroke='none' font-weight='bold'%3EGAS%3C/text%3E%3C/g%3E%3C!-- Explosive Spark --%3E%3Cg transform='translate(98,92)' stroke='%23f2c12e' opacity='0.22'%3E%3Cpath d='M10 0 L12 8 L20 4 L14 11 L22 15 L13 15 L14 24 L9 16 L2 21 L6 13 L0 8 L8 9 Z'/%3E%3C/g%3E%3C!-- Torn Newspaper Corner --%3E%3Cpath d='M92 178 L118 170 L124 195 L98 202 L94 190 Z' stroke-dasharray='4,3' opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
-            background-size: auto, 220px 220px;
-        }
+    /* Hazard Tape Header/Footer Accent */
+    .hazard-strip {
+      height: 12px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        #f5a623,
+        #f5a623 16px,
+        #141210 16px,
+        #141210 32px
+      );
+      border-bottom: 2px solid #000;
+    }
 
-        /* Dark Semi-Transparent Vignette Overlay for High Readability */
-        .vignette-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            background: radial-gradient(
-                circle at center,
-                rgba(24, 20, 15, 0.58) 0%,
-                rgba(16, 13, 9, 0.88) 70%,
-                rgba(10, 8, 5, 0.96) 100%
-            );
-            pointer-events: none;
-        }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
 
-        /* Hazard Stripes */
-        .hazard-stripe {
-            background: repeating-linear-gradient(
-                -45deg,
-                #f2c12e,
-                #f2c12e 14px,
-                #181510 14px,
-                #181510 28px
-            );
-        }
+    /* Hero Card */
+    .hero {
+      background: linear-gradient(145deg, #211d19 0%, #171412 100%);
+      border: 3px solid var(--grime);
+      box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.75);
+      border-radius: 8px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
 
-        /* Duct Tape Strip Effect */
-        .duct-tape {
-            background: linear-gradient(135deg, rgba(168, 165, 152, 0.82) 0%, rgba(128, 125, 112, 0.78) 100%);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-            backdrop-filter: blur(1px);
-            border-left: 2px dashed rgba(255, 255, 255, 0.25);
-            border-right: 2px dashed rgba(255, 255, 255, 0.25);
-        }
+    .badge {
+      display: inline-block;
+      background-color: var(--rust);
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      font-size: 0.78rem;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 3px;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
 
-        /* Subtle distressed button press */
-        .btn-chunky {
-            transition: transform 0.1s ease, box-shadow 0.1s ease;
-        }
-        .btn-chunky:hover {
-            transform: translate(-2px, -2px);
-            box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 0.95);
-        }
-        .btn-chunky:active {
-            transform: translate(3px, 3px);
-            box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 0.95);
-        }
+    h1 {
+      font-family: 'Georgia', serif;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+      text-shadow: 3px 3px 0px #000;
+    }
 
-        /* Screenshot Card Hover Lift */
-        .shot-card {
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-        .shot-card:hover {
-            transform: translate(-3px, -4px) rotate(-0.5deg);
-            box-shadow: 8px 8px 0px 0px #f2c12e;
-        }
-        .shot-card:active {
-            transform: translate(2px, 2px);
-            box-shadow: 2px 2px 0px 0px #000000;
-        }
+    h1 span {
+      color: var(--amber);
+    }
 
-        /* Custom Accordion Smoothness */
-        details > summary {
-            list-style: none;
-        }
-        details > summary::-webkit-details-marker {
-            display: none;
-        }
-        details[open] .chevron-icon {
-            transform: rotate(180deg);
-        }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 0 auto 1.5rem;
+    }
 
-        /* Retro 90s Gas Meter / LED Odometer Styling */
-        .meter-casing {
-            background: linear-gradient(180deg, #2a2822 0%, #161511 100%);
-            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.08), 5px 5px 0px 0px rgba(0, 0, 0, 0.92);
-        }
-        .meter-screen {
-            background: linear-gradient(180deg, #090d08 0%, #11180f 100%);
-            box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.95);
-        }
-        .meter-digit {
-            background: linear-gradient(180deg, #1b2218 0%, #0d120b 48%, #070a06 52%, #141a12 100%);
-            text-shadow: 0 0 8px rgba(74, 222, 128, 0.75);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        }
-        .meter-digit-amber {
-            background: linear-gradient(180deg, #2a200e 0%, #161006 48%, #0d0903 52%, #1f1709 100%);
-            text-shadow: 0 0 8px rgba(242, 193, 46, 0.8);
-        }
-        .led-blink {
-            animation: ledPulse 1.8s infinite;
-        }
-        @keyframes ledPulse {
-            0%, 100% { opacity: 1; box-shadow: 0 0 8px #4ade80; }
-            50% { opacity: 0.35; box-shadow: 0 0 2px #4ade80; }
-        }
-    </style>
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1.5rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      color: var(--amber-bright);
+      margin-bottom: 2rem;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background-color: var(--amber);
+      color: #111;
+      font-weight: 800;
+      font-size: 1.15rem;
+      text-decoration: none;
+      padding: 0.95rem 2rem;
+      border-radius: 6px;
+      border: 3px solid #000;
+      box-shadow: 4px 4px 0px #000;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    }
+
+    .download-btn:hover {
+      background-color: var(--amber-bright);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #000;
+    }
+
+    .download-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px #000;
+    }
+
+    .file-meta {
+      margin-top: 0.9rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: 'Courier New', monospace;
+    }
+
+    /* Section Styling */
+    .section {
+      background-color: var(--bg-card);
+      border: 3px solid var(--grime);
+      box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.7);
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .section h2 {
+      font-family: 'Georgia', serif;
+      font-size: 1.65rem;
+      color: var(--amber);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Screenshots Grid — fixed portrait sizing so thumbnails display immediately */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .shot-card {
+      background: #12100e;
+      border: 2px solid var(--grime);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--amber);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.65);
+    }
+
+    .shot-frame {
+      width: 100%;
+      aspect-ratio: 9 / 19;
+      min-height: 260px;
+      background-color: #0b0a09;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shot-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .shot-caption {
+      padding: 0.65rem 0.8rem;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      background-color: var(--bg-card-alt);
+      border-top: 2px solid var(--grime);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 82vh;
+      border: 3px solid var(--amber);
+      border-radius: 8px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.9);
+      display: block;
+    }
+
+    .lightbox-caption {
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-family: 'Courier New', monospace;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1.2rem;
+      right: 1.4rem;
+      background: var(--rust);
+      color: #fff;
+      border: 2px solid #000;
+      font-size: 1.35rem;
+      font-weight: bold;
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-close:hover {
+      background: #e74c3c;
+    }
+
+    /* Sideloading Steps */
+    .steps-list {
+      list-style: none;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .step {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background-color: var(--bg-card-alt);
+      border: 2px solid var(--grime);
+      border-radius: 6px;
+      padding: 1rem 1.15rem;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background-color: var(--amber);
+      color: #111;
+      font-weight: 800;
+      font-family: 'Courier New', monospace;
+      border-radius: 4px;
+      border: 2px solid #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step h3 {
+      font-size: 1.02rem;
+      color: var(--text-main);
+      margin-bottom: 0.2rem;
+    }
+
+    .step p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .note-box {
+      margin-top: 1.25rem;
+      padding: 0.9rem 1.1rem;
+      background: rgba(192, 57, 43, 0.14);
+      border-left: 4px solid var(--rust);
+      font-size: 0.9rem;
+      color: var(--text-main);
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* Retro Gas Meter Visitor Counter Footer */
+    footer {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .meter-box {
+      display: inline-block;
+      background: #1a1816;
+      border: 3px solid #4d453d;
+      box-shadow: inset 0 0 12px rgba(0,0,0,0.85), 5px 5px 0px rgba(0,0,0,0.7);
+      border-radius: 8px;
+      padding: 1rem 1.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .meter-label {
+      font-family: 'Courier New', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--led-green);
+      box-shadow: 0 0 6px var(--led-green);
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .odometer {
+      display: inline-flex;
+      gap: 5px;
+      background: var(--led-bg);
+      padding: 6px 10px;
+      border: 2px solid #000;
+      border-radius: 4px;
+    }
+
+    .digit {
+      font-family: 'Courier New', monospace;
+      font-size: 1.65rem;
+      font-weight: bold;
+      color: var(--led-green);
+      background: #111a11;
+      border: 1px solid #1e331e;
+      border-radius: 3px;
+      width: 28px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 0 0 8px rgba(57, 255, 20, 0.65);
+    }
+
+    .digit:last-child {
+      color: var(--amber-bright);
+      background: #1c160b;
+      border-color: #3d2e12;
+      text-shadow: 0 0 8px rgba(255, 193, 7, 0.65);
+    }
+
+    .footer-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
 </head>
-<body class="font-sans antialiased selection:bg-flat-hazard selection:text-black">
+<body>
+  <div class="hazard-strip"></div>
 
-    <!-- Layered Backgrounds -->
-    <div class="bottom-bg-pattern" aria-hidden="true"></div>
-    <div class="vignette-overlay" aria-hidden="true"></div>
+  <main class="container">
+    <!-- Hero Download Section -->
+    <section class="hero">
+      <div class="badge">Complete Archive · 18 / 18 Episodes</div>
+      <h1><span>BOTTOM</span> Script Search</h1>
+      <p class="subtitle">
+        Search every line, scene, and stage direction from Richie &amp; Eddie's finest hours across Series 1–3. Offline-friendly Android app built for fellow sad bastards.
+      </p>
 
-    <!-- Top Hazard Banner -->
-    <div class="hazard-stripe h-3 w-full border-b-2 border-black" aria-hidden="true"></div>
+      <div class="stats-row">
+        <span>18 Episodes</span>
+        <span>•</span>
+        <span>96 Scenes</span>
+        <span>•</span>
+        <span>5,445 Lines</span>
+        <span>•</span>
+        <span>84,532 Words</span>
+      </div>
 
-    <!-- Main Container -->
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <a class="download-btn" href="bottom-script-search.apk" download>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Download Android APK
+      </a>
+      <div class="file-meta">File: bottom-script-search.apk · Android 8.0+ recommended</div>
+    </section>
 
-        <!-- HERO SECTION -->
-        <header class="relative bg-[#26221b]/95 border-4 border-black rounded-2xl shadow-hard p-6 sm:p-10 mb-10 overflow-hidden">
-            <!-- Decorative Duct Tape Corners -->
-            <div class="duct-tape absolute -top-2 -left-8 w-28 h-6 -rotate-45 pointer-events-none" aria-hidden="true"></div>
-            <div class="duct-tape absolute -top-2 -right-8 w-28 h-6 rotate-45 pointer-events-none" aria-hidden="true"></div>
+    <!-- App Preview / Screenshots Section -->
+    <section class="section">
+      <h2>Peek Inside the Flat</h2>
+      <p class="section-desc">Tap any screenshot to view it full-size.</p>
 
-            <!-- Small "Unofficial Fan App" Stamp -->
-            <div class="inline-flex items-center gap-2 bg-flat-rust text-flat-paper border-2 border-black px-3 py-1 rounded-md shadow-hard-sm -rotate-2 mb-5">
-                <svg class="w-4 h-4 text-flat-hazard" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                </svg>
-                <span class="font-mono text-xs font-bold uppercase tracking-wider">Hammersmith Flat Edition • Fan App</span>
-            </div>
-
-            <!-- Title -->
-            <h1 class="font-display text-4xl sm:text-6xl text-flat-hazard tracking-tight leading-none drop-shadow-[4px_4px_0px_#000] mb-4">
-                BOTTOM<span class="block text-2xl sm:text-4xl text-flat-paper mt-1">The Script Searcher</span>
-            </h1>
-
-            <!-- Tagline -->
-            <p class="text-base sm:text-lg text-flat-paper/90 max-w-2xl leading-relaxed mb-7">
-                Find every frying-pan-swinging, gas-man-thumping, <span class="font-marker text-flat-hazard text-xl">utterly smashable</span> line from all 18 episodes in seconds.
-            </p>
-
-            <!-- CTA Buttons Row -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-8">
-                <!-- Primary Download Button -->
-                <a href="bottom-script-search.apk" download
-                   class="btn-chunky inline-flex items-center justify-center gap-3 bg-flat-hazard hover:bg-[#ffd247] text-black border-4 border-black rounded-xl px-7 py-4 shadow-hard font-display text-lg sm:text-xl tracking-wide text-center">
-                    <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
-                    </svg>
-                    <span>Download APK</span>
-                </a>
-
-                <!-- Smooth Scroll to Sideload Guide -->
-                <a href="#sideload-guide"
-                   class="btn-chunky inline-flex items-center justify-center gap-2 bg-flat-olive hover:bg-[#494a38] text-flat-paper border-4 border-black rounded-xl px-5 py-4 shadow-hard font-mono font-bold text-sm uppercase tracking-wider text-center">
-                    <span>How to Install</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                    </svg>
-                </a>
-            </div>
-
-            <!-- Metadata Badges -->
-            <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-mono">
-                <span class="bg-black/60 border-2 border-flat-tape/40 text-flat-hazard px-3 py-1.5 rounded-lg font-bold">v1.0.0</span>
-                <span class="bg-black/60 border-2 border-flat-tape/40 text-flat-paper px-3 py-1.5 rounded-lg">Android 8.0+</span>
-                <span class="bg-black/60 border-2 border-flat-tape/40 text-flat-paper px-3 py-1.5 rounded-lg">~12 MB</span>
-                <span class="bg-black/60 border-2 border-flat-tape/40 text-green-400 px-3 py-1.5 rounded-lg font-bold">100% Free &amp; Offline</span>
-            </div>
-        </header>
-
-        <!-- FEATURES SECTION (3-Column Grid) -->
-        <section class="mb-12" aria-label="App Features">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <!-- Feature 1 -->
-                <article class="bg-[#2b261e]/95 border-4 border-black rounded-xl shadow-hard p-5 flex flex-col gap-3">
-                    <div class="w-11 h-11 rounded-lg bg-flat-rust border-2 border-black flex items-center justify-center shadow-hard-sm">
-                        <svg class="w-6 h-6 text-flat-hazard" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
-                        </svg>
-                    </div>
-                    <h2 class="font-display text-lg text-flat-hazard">Full-Text Search</h2>
-                    <p class="text-sm text-flat-paper/85 leading-relaxed">
-                        Search instantly by quote, episode title, or character—Richie, Eddie, Dave Hedgehog, Spudgun, and more.
-                    </p>
-                </article>
-
-                <!-- Feature 2 -->
-                <article class="bg-[#2b261e]/95 border-4 border-black rounded-xl shadow-hard p-5 flex flex-col gap-3">
-                    <div class="w-11 h-11 rounded-lg bg-flat-olive border-2 border-black flex items-center justify-center shadow-hard-sm">
-                        <svg class="w-6 h-6 text-flat-hazard" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636a9 9 0 010 12.728M5.636 18.364a9 9 0 010-12.728M1 1l22 22"/>
-                        </svg>
-                    </div>
-                    <h2 class="font-display text-lg text-flat-hazard">Works Offline</h2>
-                    <p class="text-sm text-flat-paper/85 leading-relaxed">
-                        No Wi-Fi? No mobile data? No need to pay the phone bill. Every single script is bundled right inside the app.
-                    </p>
-                </article>
-
-                <!-- Feature 3 -->
-                <article class="bg-[#2b261e]/95 border-4 border-black rounded-xl shadow-hard p-5 flex flex-col gap-3">
-                    <div class="w-11 h-11 rounded-lg bg-flat-hazard border-2 border-black flex items-center justify-center shadow-hard-sm">
-                        <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                        </svg>
-                    </div>
-                    <h2 class="font-display text-lg text-flat-hazard">Jump to Scene</h2>
-                    <p class="text-sm text-flat-paper/85 leading-relaxed">
-                        Browse cleanly by Series 1, 2, or 3 and leap straight to the exact exchange you remember from the pub.
-                    </p>
-                </article>
-            </div>
-        </section>
-
-        <!-- SCREENSHOTS / APP PREVIEW SECTION -->
-        <section id="screenshots" class="relative bg-[#26221b]/95 border-4 border-black rounded-2xl shadow-hard p-6 sm:p-8 mb-12 overflow-hidden" aria-label="App Screenshots">
-            <!-- Duct tape accent -->
-            <div class="duct-tape absolute -top-2 -left-8 w-28 h-6 -rotate-45 pointer-events-none" aria-hidden="true"></div>
-            <div class="duct-tape absolute -top-2 -right-8 w-28 h-6 rotate-45 pointer-events-none" aria-hidden="true"></div>
-
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b-4 border-black pb-4 mb-6">
-                <div>
-                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-flat-hazard block mb-1">App Preview</span>
-                    <h2 class="font-display text-2xl sm:text-3xl text-flat-paper leading-tight drop-shadow-[3px_3px_0px_#000]">
-                        Peek Inside the Flat
-                    </h2>
-                </div>
-                <span class="inline-flex items-center gap-1.5 bg-flat-rust text-flat-paper border-2 border-black font-mono text-xs font-bold px-3 py-1.5 rounded-lg self-start sm:self-center shadow-hard-sm">
-                    <svg class="w-4 h-4 text-flat-hazard" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 8v6m-3-3h6m4 0a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                    </svg>
-                    Tap any screen to enlarge
-                </span>
-            </div>
-
-            <!-- 2-to-4 Column Responsive Grid -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                <!-- Screenshot 1 -->
-                <button type="button"
-                        class="shot-card group text-left bg-[#181510] border-4 border-black rounded-xl shadow-hard-sm overflow-hidden flex flex-col focus:outline-none focus:ring-4 focus:ring-flat-hazard"
-                        data-lightbox-src="1.png"
-                        data-lightbox-title="Complete Archive"
-                        data-lightbox-desc="Browse all 18 episodes, 96 scenes, 5,445 lines, and shuffle random quotes.">
-                    <div class="relative aspect-[9/19] w-full bg-black border-b-4 border-black overflow-hidden">
-                        <img src="1000063584.png"
-                             alt="Complete Archive screen showing all 18 Bottom episodes and random quote shuffle"
-                             class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                             onerror="this.src='https://placehold.co/360x760/1c1914/f2c12e?text=Complete+Archive'">
-                        <span class="absolute top-2 right-2 bg-black/80 text-flat-hazard border border-flat-hazard/60 rounded p-1 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4m8 0h4v4m0 8v4h-4M8 20H4v-4"/>
-                            </svg>
-                        </span>
-                    </div>
-                    <div class="p-3 bg-[#e8e0cc] text-[#1c1914] flex-1 flex flex-col justify-between">
-                        <h3 class="font-display text-sm leading-tight mb-1">Complete Archive</h3>
-                        <p class="text-[11px] sm:text-xs text-[#3a342a] leading-snug">
-                            Browse all 18 episodes, 96 scenes, 5,445 lines, and shuffle random quotes.
-                        </p>
-                    </div>
-                </button>
-
-                <!-- Screenshot 2 -->
-                <button type="button"
-                        class="shot-card group text-left bg-[#181510] border-4 border-black rounded-xl shadow-hard-sm overflow-hidden flex flex-col focus:outline-none focus:ring-4 focus:ring-flat-hazard"
-                        data-lightbox-src="2.png"
-                        data-lightbox-title="61 Characters"
-                        data-lightbox-desc="Tap any character—from Richie & Eddie to Spudgun and the Gasman—to search their lines.">
-                    <div class="relative aspect-[9/19] w-full bg-black border-b-4 border-black overflow-hidden">
-                        <img src="1000063585.png"
-                             alt="61 Characters list including Richie, Eddie, Spudgun, Hedgehog, and Gasman"
-                             class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                             onerror="this.src='https://placehold.co/360x760/1c1914/f2c12e?text=61+Characters'">
-                        <span class="absolute top-2 right-2 bg-black/80 text-flat-hazard border border-flat-hazard/60 rounded p-1 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4m8 0h4v4m0 8v4h-4M8 20H4v-4"/>
-                            </svg>
-                        </span>
-                    </div>
-                    <div class="p-3 bg-[#e8e0cc] text-[#1c1914] flex-1 flex flex-col justify-between">
-                        <h3 class="font-display text-sm leading-tight mb-1">61 Characters</h3>
-                        <p class="text-[11px] sm:text-xs text-[#3a342a] leading-snug">
-                            Tap any character—from Richie &amp; Eddie to Spudgun and the Gasman—to search their lines.
-                        </p>
-                    </div>
-                </button>
-
-                <!-- Screenshot 3 -->
-                <button type="button"
-                        class="shot-card group text-left bg-[#181510] border-4 border-black rounded-xl shadow-hard-sm overflow-hidden flex flex-col focus:outline-none focus:ring-4 focus:ring-flat-hazard"
-                        data-lightbox-src="3.png"
-                        data-lightbox-title="Reader Preferences"
-                        data-lightbox-desc="Dark, Sepia, or Light themes, Classic Screenplay layout, and stage direction toggles.">
-                    <div class="relative aspect-[9/19] w-full bg-black border-b-4 border-black overflow-hidden">
-                        <img src="1000063586.png"
-                             alt="Reader Preferences modal showing Dark, Sepia, and Light themes and script layout options"
-                             class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                             onerror="this.src='https://placehold.co/360x760/1c1914/f2c12e?text=Reader+Preferences'">
-                        <span class="absolute top-2 right-2 bg-black/80 text-flat-hazard border border-flat-hazard/60 rounded p-1 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4m8 0h4v4m0 8v4h-4M8 20H4v-4"/>
-                            </svg>
-                        </span>
-                    </div>
-                    <div class="p-3 bg-[#e8e0cc] text-[#1c1914] flex-1 flex flex-col justify-between">
-                        <h3 class="font-display text-sm leading-tight mb-1">Reader Preferences</h3>
-                        <p class="text-[11px] sm:text-xs text-[#3a342a] leading-snug">
-                            Dark, Sepia, or Light themes, Classic Screenplay layout, and stage direction toggles.
-                        </p>
-                    </div>
-                </button>
-
-                <!-- Screenshot 4 -->
-                <button type="button"
-                        class="shot-card group text-left bg-[#181510] border-4 border-black rounded-xl shadow-hard-sm overflow-hidden flex flex-col focus:outline-none focus:ring-4 focus:ring-flat-hazard"
-                        data-lightbox-src="4.png"
-                        data-lightbox-title="Script Reader"
-                        data-lightbox-desc="Read episodes like S03E04 'Dough' with scene jumpers, bookmarks, and episode stills.">
-                    <div class="relative aspect-[9/19] w-full bg-black border-b-4 border-black overflow-hidden">
-                        <img src="1000063587.png"
-                             alt="Script Reader showing S03E04 Dough with scene jumpers and episode still"
-                             class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                             onerror="this.src='https://placehold.co/360x760/1c1914/f2c12e?text=Script+Reader'">
-                        <span class="absolute top-2 right-2 bg-black/80 text-flat-hazard border border-flat-hazard/60 rounded p-1 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4m8 0h4v4m0 8v4h-4M8 20H4v-4"/>
-                            </svg>
-                        </span>
-                    </div>
-                    <div class="p-3 bg-[#e8e0cc] text-[#1c1914] flex-1 flex flex-col justify-between">
-                        <h3 class="font-display text-sm leading-tight mb-1">Script Reader</h3>
-                        <p class="text-[11px] sm:text-xs text-[#3a342a] leading-snug">
-                            Read episodes like S03E04 &lsquo;Dough&rsquo; with scene jumpers, bookmarks, and episode stills.
-                        </p>
-                    </div>
-                </button>
-            </div>
-        </section>
-
-        <!-- SIDELOADING GUIDE SECTION -->
-        <section id="sideload-guide" class="bg-[#e8e0cc] text-[#1c1914] border-4 border-black rounded-2xl shadow-hard p-6 sm:p-8 mb-10 relative scroll-mt-6">
-            <!-- Duct tape accent -->
-            <div class="duct-tape absolute -top-3 left-1/2 -translate-x-1/2 w-36 h-7 rotate-1 pointer-events-none" aria-hidden="true"></div>
-
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-4 border-black pb-4 mb-6">
-                <div>
-                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-flat-rust block mb-1">Android Installation Manual</span>
-                    <h2 class="font-display text-2xl sm:text-3xl leading-tight">How to Sideload the APK</h2>
-                </div>
-                <span class="inline-flex items-center gap-1.5 bg-black text-flat-hazard font-mono text-xs font-bold px-3 py-1.5 rounded-lg self-start sm:self-center">
-                    Takes ~30 seconds
-                </span>
-            </div>
-
-            <p class="text-sm sm:text-base text-[#2b261e] mb-6 leading-relaxed">
-                Because this is an unofficial fan-made app, it isn't listed on the Google Play Store. <strong>Sideloading</strong> simply means downloading the Android installer file (<code class="bg-black/10 px-1.5 py-0.5 rounded font-mono font-bold text-xs">.apk</code>) and installing it directly on your phone.
-            </p>
-
-            <!-- Numbered Steps -->
-            <ol class="space-y-4 mb-7">
-                <li class="flex gap-4 items-start bg-white/60 border-2 border-black rounded-xl p-4 shadow-hard-sm">
-                    <span class="shrink-0 w-9 h-9 rounded-lg bg-flat-hazard border-2 border-black font-display text-lg flex items-center justify-center">1</span>
-                    <div>
-                        <h3 class="font-bold text-base mb-0.5">Download the APK file</h3>
-                        <p class="text-sm text-[#3a342a]">Tap the big yellow <strong>Download APK</strong> button above. If your browser asks whether to keep the file anyway, tap <strong>Download anyway</strong>.</p>
-                    </div>
-                </li>
-
-                <li class="flex gap-4 items-start bg-white/60 border-2 border-black rounded-xl p-4 shadow-hard-sm">
-                    <span class="shrink-0 w-9 h-9 rounded-lg bg-flat-hazard border-2 border-black font-display text-lg flex items-center justify-center">2</span>
-                    <div>
-                        <h3 class="font-bold text-base mb-0.5">Open the downloaded file</h3>
-                        <p class="text-sm text-[#3a342a]">Swipe down your notification shade and tap <code class="bg-black/10 px-1 rounded font-mono text-xs font-bold">bottom-script-search.apk</code>, or find it inside your phone's <strong>Files / Downloads</strong> app.</p>
-                    </div>
-                </li>
-
-                <li class="flex gap-4 items-start bg-white/60 border-2 border-black rounded-xl p-4 shadow-hard-sm">
-                    <span class="shrink-0 w-9 h-9 rounded-lg bg-flat-hazard border-2 border-black font-display text-lg flex items-center justify-center">3</span>
-                    <div>
-                        <h3 class="font-bold text-base mb-0.5">Allow "Install from unknown sources"</h3>
-                        <p class="text-sm text-[#3a342a]">On Android 8+, your phone will prompt you to grant permission per app. Tap <strong>Settings</strong>, flip the toggle on for your browser (or file manager), then press <strong>Back</strong>.</p>
-                    </div>
-                </li>
-
-                <li class="flex gap-4 items-start bg-white/60 border-2 border-black rounded-xl p-4 shadow-hard-sm">
-                    <span class="shrink-0 w-9 h-9 rounded-lg bg-flat-hazard border-2 border-black font-display text-lg flex items-center justify-center">4</span>
-                    <div>
-                        <h3 class="font-bold text-base mb-0.5">Tap "Install" and open the app</h3>
-                        <p class="text-sm text-[#3a342a]">
-                            Hit <strong>Install</strong>. <em>Note:</em> Google Play Protect sometimes shows a standard "unrecognized app" prompt for indie APKs—if you trust this source, tap <strong>More details</strong> &rarr; <strong>Install anyway</strong>.
-                        </p>
-                    </div>
-                </li>
-            </ol>
-
-            <!-- Collapsible Troubleshooting / FAQ -->
-            <div class="space-y-3">
-                <details class="group bg-[#dbd1b8] border-2 border-black rounded-xl overflow-hidden">
-                    <summary class="flex items-center justify-between p-4 font-bold text-sm cursor-pointer select-none hover:bg-[#d2c7ab] transition-colors">
-                        <span>Troubleshooting: Download blocked by Chrome?</span>
-                        <svg class="chevron-icon w-5 h-5 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </summary>
-                    <div class="px-4 pb-4 text-sm text-[#3a342a] border-t-2 border-black/20 pt-3">
-                        Chrome displays a generic warning for <em>all</em> APK files ("File might be harmful"). That's normal for sideloaded apps. Simply tap <strong>Download anyway</strong> to finish saving the file.
-                    </div>
-                </details>
-
-                <details class="group bg-[#dbd1b8] border-2 border-black rounded-xl overflow-hidden">
-                    <summary class="flex items-center justify-between p-4 font-bold text-sm cursor-pointer select-none hover:bg-[#d2c7ab] transition-colors">
-                        <span>Troubleshooting: "App not installed" error?</span>
-                        <svg class="chevron-icon w-5 h-5 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </summary>
-                    <div class="px-4 pb-4 text-sm text-[#3a342a] border-t-2 border-black/20 pt-3">
-                        Make sure you have at least 50 MB of free storage space, and check that you aren't running an older version of Android (Android 8.0 or newer is required). If you had an earlier test build installed, uninstall it first.
-                    </div>
-                </details>
-            </div>
-        </section>
-
-        <!-- FOOTER -->
-        <footer class="text-center text-xs sm:text-sm text-flat-paper/75 space-y-6 pb-6">
-            <!-- Retro 90s Gas Meter / Visitor Counter -->
-            <div class="flex justify-center">
-                <div class="meter-casing inline-flex flex-col items-center gap-2 border-4 border-black rounded-xl px-5 py-4 max-w-full">
-                    <div class="flex items-center gap-2 w-full justify-between">
-                        <span class="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest text-flat-hazard">
-                            Gas Meter / Total Sad Bastards Visited
-                        </span>
-                        <span id="counter-status-led" class="w-2.5 h-2.5 rounded-full bg-green-400 border border-black led-blink shrink-0" title="Live meter"></span>
-                    </div>
-
-                    <div id="visitor-odometer" class="meter-screen border-2 border-black rounded-lg px-2.5 py-2 flex items-center gap-1 font-mono text-2xl sm:text-3xl font-bold tracking-wider select-none" aria-live="polite" aria-label="Visitor count">
-                        <span class="meter-digit text-green-400 border border-black/80 rounded px-2 py-0.5 leading-none">0</span>
-                        <span class="meter-digit text-green-400 border border-black/80 rounded px-2 py-0.5 leading-none">0</span>
-                        <span class="meter-digit text-green-400 border border-black/80 rounded px-2 py-0.5 leading-none">0</span>
-                        <span class="meter-digit text-green-400 border border-black/80 rounded px-2 py-0.5 leading-none">0</span>
-                        <span class="meter-digit text-green-400 border border-black/80 rounded px-2 py-0.5 leading-none">0</span>
-                        <span class="meter-digit-amber text-flat-hazard border border-black/80 rounded px-2 py-0.5 leading-none">-</span>
-                    </div>
-
-                    <div class="w-full flex items-center justify-between text-[10px] font-mono text-flat-paper/50 uppercase tracking-wider">
-                        <span>Property of SE Gas Board</span>
-                        <span id="counter-status-text">Reading...</span>
-                    </div>
-                </div>
-            </div>
-
-            <p class="font-mono">
-                <strong>Unofficial Fan Project:</strong> Not affiliated with or endorsed by the BBC. All script credits belong to the legendary Rik Mayall &amp; Adrian Edmondson.
-            </p>
-            <p class="text-xs text-flat-paper/50">
-                &copy; 2026 Bottom Script Searcher • Built in a damp Hammersmith flat (allegedly).
-            </p>
-        </footer>
-    </div>
-
-    <!-- Bottom Hazard Banner -->
-    <div class="hazard-stripe h-3 w-full border-t-2 border-black" aria-hidden="true"></div>
-
-    <!-- Interactive Lightbox Modal -->
-    <div id="lightbox-modal"
-         class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4 sm:p-6"
-         role="dialog"
-         aria-modal="true"
-         aria-labelledby="lightbox-title">
-        <div class="relative max-w-md w-full bg-[#26221b] border-4 border-black rounded-2xl shadow-hard-yellow overflow-hidden flex flex-col max-h-[92vh]">
-            <!-- Close Button -->
-            <button id="lightbox-close"
-                    type="button"
-                    aria-label="Close screenshot preview"
-                    class="absolute top-3 right-3 z-10 w-10 h-10 rounded-lg bg-flat-hazard hover:bg-[#ffd247] text-black border-2 border-black shadow-hard-sm flex items-center justify-center font-bold transition-transform active:translate-y-0.5">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                </svg>
-            </button>
-
-            <!-- Image Container -->
-            <div class="bg-black flex-1 overflow-auto flex items-center justify-center p-2 sm:p-3 border-b-4 border-black">
-                <img id="lightbox-img"
-                     src=""
-                     alt=""
-                     class="max-h-[70vh] w-auto rounded-lg object-contain">
-            </div>
-
-            <!-- Caption -->
-            <div class="p-4 bg-[#e8e0cc] text-[#1c1914]">
-                <h3 id="lightbox-title" class="font-display text-lg leading-tight mb-1"></h3>
-                <p id="lightbox-desc" class="text-xs sm:text-sm text-[#3a342a] leading-snug"></p>
-            </div>
+      <div class="gallery-grid">
+        <div class="shot-card" onclick="openLightbox('1.png', 'Complete Archive &amp; Random Line')">
+          <div class="shot-frame">
+            <img src="1.png" alt="Bottom Script Search home screen and random line generator" />
+          </div>
+          <div class="shot-caption">Home &amp; Archive</div>
         </div>
+
+        <div class="shot-card" onclick="openLightbox('2.png', '61 Searchable Characters')">
+          <div class="shot-frame">
+            <img src="2.png" alt="Characters list showing 61 characters and line counts" />
+          </div>
+          <div class="shot-caption">61 Characters</div>
+        </div>
+
+        <div class="shot-card" onclick="openLightbox('3.png', 'Reader Preferences &amp; Layout')">
+          <div class="shot-frame">
+            <img src="3.png" alt="Appearance and layout preferences panel" />
+          </div>
+          <div class="shot-caption">Reader Settings</div>
+        </div>
+
+        <div class="shot-card" onclick="openLightbox('4.png', 'Script View — S03E04 Dough')">
+          <div class="shot-frame">
+            <img src="4.png" alt="Episode script reader showing S03E04 Dough" />
+          </div>
+          <div class="shot-caption">Script Reader</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Android Sideloading Instructions -->
+    <section class="section">
+      <h2>How to Sideload on Android</h2>
+      <p class="section-desc">Since this isn't on the Google Play Store, you'll need to install the APK manually. It takes about 30 seconds:</p>
+
+      <ol class="steps-list">
+        <li class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Download the APK</h3>
+            <p>Tap the big amber button above. If your browser warns that the file might be harmful, that's standard for any APK outside the Play Store—tap <strong>Download anyway</strong>.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Open the downloaded file</h3>
+            <p>Tap the finished download notification, or open your <strong>Files</strong> / <strong>Downloads</strong> app and tap <code>bottom-script-search.apk</code>.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Allow unknown apps</h3>
+            <p>If prompted, tap <strong>Settings</strong> and toggle on <strong>Allow from this source</strong> for your browser or file manager, then go back.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">4</div>
+          <div>
+            <h3>Install &amp; enjoy</h3>
+            <p>Tap <strong>Install</strong>. Once finished, open the app and start searching every gloriously dreadful line.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="note-box">
+        <strong>Heads-up on Play Protect:</strong> Google Play Protect may ask whether you want to scan or install an app from an unknown developer. Choose <strong>Install anyway</strong> (or <strong>More details &rarr; Install anyway</strong>) to proceed.
+      </div>
+    </section>
+
+    <!-- Footer with Gas Meter Visitor Counter -->
+    <footer>
+      <div class="meter-box">
+        <div class="meter-label">
+          <span class="status-dot" id="meter-dot"></span>
+          Total Sad Bastards Visited
+        </div>
+        <div class="odometer" id="visitor-counter" aria-label="Visitor count">
+          <span class="digit">0</span>
+          <span class="digit">0</span>
+          <span class="digit">0</span>
+          <span class="digit">0</span>
+          <span class="digit">0</span>
+          <span class="digit">0</span>
+        </div>
+      </div>
+      <p class="footer-note">Unofficial fan-made script browser. Bottom is written by Adrian Edmondson &amp; Rik Mayall.</p>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close preview">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Enlarged app screenshot" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
     </div>
+  </div>
 
-    <!-- Lightbox Modal Script -->
-    <script>
-        (function () {
-            const modal = document.getElementById('lightbox-modal');
-            const img = document.getElementById('lightbox-img');
-            const title = document.getElementById('lightbox-title');
-            const desc = document.getElementById('lightbox-desc');
-            const closeBtn = document.getElementById('lightbox-close');
-            const triggers = document.querySelectorAll('[data-lightbox-src]');
+  <div class="hazard-strip"></div>
 
-            if (!modal || !img || !title || !desc || !closeBtn) return;
+  <script>
+    // Lightbox logic
+    function openLightbox(src, caption) {
+      const box = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-caption');
+      img.src = src;
+      cap.textContent = caption;
+      box.classList.add('open');
+    }
 
-            function openLightbox(src, heading, description) {
-                img.src = src;
-                img.alt = heading;
-                title.textContent = heading;
-                desc.textContent = description;
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                document.body.style.overflow = 'hidden';
-                closeBtn.focus();
-            }
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
 
-            function closeLightbox() {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                document.body.style.overflow = '';
-            }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    });
 
-            triggers.forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    openLightbox(
-                        btn.dataset.lightboxSrc,
-                        btn.dataset.lightboxTitle,
-                        btn.dataset.lightboxDesc
-                    );
-                });
-            });
+    // Standalone Visitor Counter with localStorage fallback
+    (async function updateGasMeter() {
+      const digitBoxes = document.querySelectorAll('#visitor-counter .digit');
+      const apiUrl = 'https://api.counterapi.dev/v1/bottom-script-search-app/visits/up';
 
-            closeBtn.addEventListener('click', closeLightbox);
-
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) closeLightbox();
-            });
-
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-                    closeLightbox();
-                }
-            });
-        })();
-    </script>
-
-    <!-- Persistent Visitor Counter Logic -->
-   <script>
-  (async function updateGasMeter() {
-    // Update this selector if your odometer digit elements use a different class/ID
-    const digitContainer = document.querySelector('#visitor-counter, .odometer, .meter-digits');
-    const apiUrl = 'https://api.counterapi.dev/v1/bottom-script-search-app/visits/up';
-
-    function renderDigits(num) {
-      const padded = String(num).padStart(6, '0');
-      if (!digitContainer) return;
-
-      // If you have individual <span> digit boxes, populate them; otherwise set textContent
-      const boxes = digitContainer.querySelectorAll('.digit, span');
-      if (boxes.length >= 6) {
+      function renderDigits(num) {
+        const padded = String(Math.max(0, num)).padStart(6, '0').slice(-6);
         padded.split('').forEach((char, i) => {
-          if (boxes[i]) boxes[i].textContent = char;
+          if (digitBoxes[i]) digitBoxes[i].textContent = char;
         });
-      } else {
-        digitContainer.textContent = padded;
       }
-    }
 
-    try {
-      const res = await fetch(apiUrl, { cache: 'no-store' });
-      if (!res.ok) throw new Error('API response not ok');
-      const data = await res.json();
-      if (typeof data.count === 'number') {
-        renderDigits(data.count);
-        localStorage.setItem('bottom_visits_fallback', data.count);
-        return;
+      try {
+        const res = await fetch(apiUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error('API response not ok');
+        const data = await res.json();
+        if (typeof data.count === 'number') {
+          renderDigits(data.count);
+          localStorage.setItem('bottom_visits_fallback', String(data.count));
+          return;
+        }
+        throw new Error('Invalid payload');
+      } catch (err) {
+        // Graceful fallback for ad-blockers or offline testing
+        const saved = parseInt(localStorage.getItem('bottom_visits_fallback') || '0', 10) + 1;
+        localStorage.setItem('bottom_visits_fallback', String(saved));
+        renderDigits(saved);
       }
-      throw new Error('Invalid payload');
-    } catch (err) {
-      // Fallback for ad-blockers or offline local testing
-      const saved = parseInt(localStorage.getItem('bottom_visits_fallback') || '0', 10) + 1;
-      localStorage.setItem('bottom_visits_fallback', saved);
-      renderDigits(saved);
-    }
-  })();
-</script>
+    })();
+  </script>
 </body>
 </html>
